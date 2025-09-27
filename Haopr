@@ -1,0 +1,73 @@
+local ScreenGui = Instance.new("ScreenGui", game.Players.LocalPlayer:WaitForChild("PlayerGui"))
+local Frame = Instance.new("Frame", ScreenGui)
+Frame.Size = UDim2.new(1,0,1,0)
+Frame.BackgroundTransparency = 1
+
+local barWidth, barHeight = 15, 2
+local textWidth, textHeight = 120, 25
+local gap = 5
+
+local bars = {}
+for i = 1,3 do
+	local bar = Instance.new("Frame", Frame)
+	bar.Size = UDim2.new(0, barWidth, 0, barHeight)
+	bar.Position = UDim2.new(0.5, -textWidth/2 - gap, 0.5 + (i-2)*0.04, 0)
+	bar.AnchorPoint = Vector2.new(0,0.5)
+	bar.BackgroundColor3 = Color3.fromRGB(255,255,255)
+	bar.BackgroundTransparency = 1
+	bar.Rotation = -20
+	bars[i] = bar
+end
+
+local Text = Instance.new("TextLabel", Frame)
+Text.Text = "Haodepzai"
+Text.Size = UDim2.new(0, textWidth, 0, textHeight)
+Text.Position = UDim2.new(0.5, -textWidth/2 + gap, 0.5, 0)
+Text.AnchorPoint = Vector2.new(0,0.5)
+Text.TextColor3 = Color3.fromRGB(255,255,255)
+Text.Font = Enum.Font.GothamBold
+Text.TextScaled = true
+Text.BackgroundTransparency = 1
+Text.TextTransparency = 1
+
+for _,bar in ipairs(bars) do
+	for i = 1,10 do
+		bar.BackgroundTransparency = 1 - (i/10)
+		task.wait(0.03)
+	end
+end
+
+task.spawn(function()
+	while Text and Text.Parent do
+		for _,bar in ipairs(bars) do bar.BackgroundTransparency = 0.3 end
+		task.wait(0.15)
+		for _,bar in ipairs(bars) do bar.BackgroundTransparency = 0 end
+		task.wait(0.15)
+		for angle = -20,-10,2 do
+			for _,bar in ipairs(bars) do bar.Rotation = angle end
+			task.wait(0.02)
+		end
+		for angle = -10,-20,-2 do
+			for _,bar in ipairs(bars) do bar.Rotation = angle end
+			task.wait(0.02)
+		end
+	end
+end)
+
+local startX = bars[1].Position.X.Offset + barWidth + gap
+Text.Position = UDim2.new(0.5, startX, 0.5, 0)
+for i = 1,20 do
+	Text.TextTransparency = 1 - (i/20)
+	Text.Position = UDim2.new(0.5, startX + (i*1.5), 0.5, 0)
+	task.wait(0.04)
+end
+
+task.wait(2)
+for i = 1,20 do
+	Text.TextTransparency = i/20
+	for _,bar in ipairs(bars) do bar.BackgroundTransparency = i/20 end
+	task.wait(0.04)
+end
+
+Text:Destroy()
+for _,bar in ipairs(bars) do bar:Destroy() end
